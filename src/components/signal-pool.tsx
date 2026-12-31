@@ -4,20 +4,19 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 import { Reveal } from "./motion-primitives";
 
-// Real avatars supplied by the user (already stored locally in public/creators/).
-// Displayed anonymously on the orbital radar without exposing individual handles/tables.
-const REAL_AVATARS = [
-  { src: "/creators/k2sbhai.jpg", alt: "Wave60 AI creator", className: "left-[20%] top-[18%] h-14 w-14 sm:h-16 sm:w-16" },
-  { src: "/creators/buildwithsid.jpg", alt: "Wave60 engineering creator", className: "right-[18%] top-[24%] h-12 w-12 sm:h-14 sm:w-14" },
-  { src: "/creators/droidbuilds.jpg", alt: "Wave60 DevTools creator", className: "left-[24%] bottom-[16%] h-12 w-12 sm:h-14 sm:w-14" },
-  { src: "/creators/harish_521.jpg", alt: "Wave60 SaaS builder", className: "right-[20%] bottom-[18%] h-14 w-14 sm:h-16 sm:w-16" },
+// Sleek dark-mode monogram badges — keeping individual creator identities 100% private until pre-launch approval.
+const ORBIT_MONOGRAMS = [
+  { label: "AI", role: "AI & Agents", className: "left-[20%] top-[18%] h-14 w-14 sm:h-16 sm:w-16 text-[13px]" },
+  { label: "DX", role: "DevTools", className: "right-[18%] top-[24%] h-12 w-12 sm:h-14 sm:w-14 text-[12px]" },
+  { label: "OSS", role: "Open Source", className: "left-[24%] bottom-[16%] h-12 w-12 sm:h-14 sm:w-14 text-[11.5px]" },
+  { label: "PLG", role: "B2B SaaS", className: "right-[20%] bottom-[18%] h-14 w-14 sm:h-16 sm:w-16 text-[12.5px]" },
 ];
 
 const DISCIPLINE_BADGES = [
-  { label: "AI", pos: "left-[50%] top-[7%] -translate-x-1/2" },
-  { label: "DX", pos: "right-[6%] top-[50%] -translate-y-1/2" },
-  { label: "OSS", pos: "left-[50%] bottom-[6%] -translate-x-1/2" },
-  { label: "PLG", pos: "left-[6%] top-[50%] -translate-y-1/2" },
+  { label: "ML", pos: "left-[50%] top-[7%] -translate-x-1/2" },
+  { label: "UI", pos: "right-[6%] top-[50%] -translate-y-1/2" },
+  { label: "GTM", pos: "left-[50%] bottom-[6%] -translate-x-1/2" },
+  { label: "API", pos: "left-[6%] top-[50%] -translate-y-1/2" },
 ];
 
 const NICHE_BARS = [
@@ -115,17 +114,14 @@ export function SignalPool() {
                 />
               </div>
 
-              {/* Real Creator Avatars on Orbital Nodes */}
-              {REAL_AVATARS.map((av) => (
+              {/* Sleek Dark-Mode Monogram Badges on Orbital Nodes */}
+              {ORBIT_MONOGRAMS.map((node) => (
                 <div
-                  key={av.src}
-                  className={`absolute overflow-hidden rounded-full border-2 border-[#07080A] ring-1 ring-[#06B6D4]/40 ${av.className}`}
+                  key={node.label}
+                  title={node.role}
+                  className={`absolute flex items-center justify-center rounded-full border border-[#2F3542] bg-[#0F1115] font-mono font-semibold tracking-wider text-[#F4F6F8] ring-1 ring-[#06B6D4]/40 shadow-[0_0_24px_rgba(6,182,212,0.12)] ${node.className}`}
                 >
-                  <img
-                    src={av.src}
-                    alt={av.alt}
-                    className="h-full w-full object-cover"
-                  />
+                  {node.label}
                 </div>
               ))}
 

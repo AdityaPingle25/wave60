@@ -104,7 +104,7 @@ export function Footer() {
         {/* Middle Bar: Copyright | Ask AI about Wave60 | Email */}
         <div className="flex flex-col items-start justify-between gap-5 py-7 lg:flex-row lg:items-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#7B8494]">
-            © {new Date().getFullYear()} Wave60 Studio · Every campaign disclosed.
+            © 2026 Wave60 Studio · Vetted X Launch Distribution.
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5">

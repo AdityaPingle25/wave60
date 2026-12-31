@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   tagline: "Vetted X creator launch distribution studio for AI and SaaS startups.",
   creatorFormUrl: "https://forms.gle",
   xProfileUrl: "https://x.com",
-  contactEmail: "hello@wavesixty.co",
+  contactEmail: "wave60.launch@gmail.com",
   calComUrl:
     process.env.NEXT_PUBLIC_CAL_COM_URL?.trim() || "https://cal.com/wave60/15min",
 } as const;

@@ -667,7 +667,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Pricing & Refunds",
     question: "What if our product launch date slips or we need to cancel?",
     answer:
-      "Shipping delays happen. You can reschedule your confirmed launch wave up to 24 hours before kickoff at zero fee—we carry your approved roster and drafts straight to the next open slot. If we cannot lock your agreed creator tier prior to launch, or fail to deliver the contracted live-post count after replacement, we issue a full or prorated refund.",
+      "Reschedule free up to 48 hours before launch. All bookings are final and non-refundable in cash once processed; cancellations 7+ days prior to launch receive 100% campaign credit valid for 6 months toward any future release. Any missed slot after standby replacement receives pro-rata credit or extra creator coverage.",
   },
 ];
 
@@ -702,9 +702,9 @@ export const POLICY_ITEMS: PolicyItem[] = [
   },
   {
     code: "POL-04",
-    title: "Flexible Rescheduling & Refunds",
+    title: "Rescheduling & Campaign Credit",
     summary:
-      "Reschedule free up to 24 hours before launch. If we cannot lock your agreed creator tier prior to kickoff, or fail to deliver the contracted live count after replacement, we issue a prorated or full refund.",
-    guarantee: "No lock-in if dates slip",
+      "Reschedule free up to 48 hours before launch. All bookings are final and non-refundable in cash once processed; cancellations 7+ days prior to launch receive 100% campaign credit valid for 6 months toward any future release. Any missed slot after standby replacement receives pro-rata credit or extra creator coverage.",
+    guarantee: "48h free reschedule · 6-mo credit",
   },
 ];
