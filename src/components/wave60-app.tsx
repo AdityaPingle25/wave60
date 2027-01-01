@@ -4,11 +4,14 @@ import { useState, useCallback } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "./navbar";
 import { Hero } from "./hero";
+import { FreeLineup } from "./free-lineup";
 import { SignalPool } from "./signal-pool";
 import { WaveCalculator } from "./wave-calculator";
 import { LaunchBlueprints } from "./launch-blueprints";
 import { StudioWorkflow } from "./studio-workflow";
 import { Pricing } from "./pricing";
+import { ForCreators } from "./for-creators";
+import { WhoRunsWave60 } from "./who-runs-wave60";
 import { BookingHub } from "./booking-hub";
 import { Faq } from "./faq";
 import { Policy } from "./policy";
@@ -17,6 +20,9 @@ import { Footer } from "./footer";
 export function Wave60App() {
   const [selectedPackage, setSelectedPackage] = useState<string>(
     "Growth Wave ($950)"
+  );
+  const [selectedFormat, setSelectedFormat] = useState<string | undefined>(
+    undefined
   );
 
   const handleSelectPackage = useCallback((packageValue: string) => {
@@ -27,17 +33,32 @@ export function Wave60App() {
     }
   }, []);
 
+  const handleRequestLineup = useCallback(
+    (formatName: string, tierValue: string) => {
+      setSelectedFormat(formatName);
+      setSelectedPackage(tierValue);
+      const target = document.getElementById("free-lineup");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    },
+    []
+  );
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#07080A] text-[#F4F6F8]">
+      <div className="min-h-screen bg-[#09090B] text-[#FAFAFA]">
         <Navbar />
         <main>
           <Hero />
+          <FreeLineup selectedFormat={selectedFormat} />
           <SignalPool />
           <WaveCalculator />
-          <LaunchBlueprints onSelectTier={handleSelectPackage} />
+          <LaunchBlueprints onRequestLineup={handleRequestLineup} />
           <StudioWorkflow />
           <Pricing onSelectPackage={handleSelectPackage} />
+          <ForCreators />
+          <WhoRunsWave60 />
           <BookingHub
             selectedPackage={selectedPackage}
             onPackageChange={setSelectedPackage}

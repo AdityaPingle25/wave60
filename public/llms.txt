@@ -1,0 +1,32 @@
+# Wave60 — Vetted X (Twitter) Creator Launch Distribution Studio
+
+> Wave60 (`@wavesixty`) is an agile X (Twitter) launch distribution studio for AI, SaaS, and DevTools startups. We coordinate vetted tech builders to test your product beforehand and quote-tweet your announcement across a staggered 2-to-4 hour launch window.
+
+## Core Value Proposition
+- **Lead Magnet:** Free 5-Creator Launch Lineup (custom-matched to your startup URL and buyer persona in 24 hours).
+- **100% Draft Approval:** Every creator profile, audience overlap metric, and custom quote-tweet draft is shared in an interactive approval sheet 24 hours before launch.
+- **Staggered 2–4 Hour Rollout:** Avoids X spam throttling and keeps your announcement resurfaced across US, EU, and Asia timezones.
+- **Zero Bots or Engagement Pods:** Every builder is manually audited for human reply quality and organic view-to-follower health.
+- **Cost-Efficiency:** Agile builder waves starting at $450–$1,850 vs. $25,000–$100,000 enterprise agency retainers.
+
+## Launch Packages
+- **Indie Starter ($450 One-Time):** 5 vetted micro-builders (3k–15k followers), staggered 2-hour quote-tweet wave, 24h pre-launch roster & draft approval sheet, est. 6K–12K targeted builder views, standby replacement buffer.
+- **Growth Wave ($950 One-Time — Most Popular):** 8 vetted micro-builders + 1 high-reach AI creator (20k+ followers), staggered 3-hour wave, launch hook & copy polish, 24h approval sheet, est. 25K–45K targeted views.
+- **Scale Blitz ($1,850 One-Time):** 12 vetted micro-builders + 2 high-reach AI creators, staggered 4-hour timeline takeover, custom screen-recorded product demo post, priority launch-day coordination & live report, est. 60K–110K targeted views.
+- **Custom Enterprise Blitz ($3,500+):** Seed/Series A launches with 25–50+ creators.
+
+## For Tech & AI Creators
+- Startups pay vetted X builders to test products and share honest launch reactions.
+- Briefs are matched to your audience; creators approve every draft and get paid fast via Wise or UPI.
+
+## Policy & Guarantees
+- **Rescheduling:** Free up to 48 hours before launch.
+- **Credits & Refunds:** All bookings are final and non-refundable in cash once processed; cancellations 7+ days prior to launch receive 100% campaign credit valid for 6 months toward any future release. Any missed slot after standby replacement receives pro-rata credit or extra creator coverage.
+
+## Key Pages & Contact
+- Website: https://wave60-nu.vercel.app
+- Launch Guides: https://wave60-nu.vercel.app/guides
+- Launch Benchmarks Tracker: https://wave60-nu.vercel.app/tracker
+- Book a 15-Min Sync: https://cal.com/wave60/15min
+- X Handle: @wavesixty
+- Email: wave60.launch@gmail.com
