@@ -9,13 +9,13 @@ import { SignalPool } from "./signal-pool";
 import { WaveCalculator } from "./wave-calculator";
 import { LaunchBlueprints } from "./launch-blueprints";
 import { StudioWorkflow } from "./studio-workflow";
-import { Pricing } from "./pricing";
 import { ForCreators } from "./for-creators";
 import { WhoRunsWave60 } from "./who-runs-wave60";
 import { BookingHub } from "./booking-hub";
 import { Faq } from "./faq";
 import { Policy } from "./policy";
 import { Footer } from "./footer";
+import { ENTERPRISE_OPTION } from "@/lib/data";
 
 export function Wave60App() {
   const [selectedPackage, setSelectedPackage] = useState<string>(
@@ -54,9 +54,11 @@ export function Wave60App() {
           <FreeLineup selectedFormat={selectedFormat} />
           <SignalPool />
           <WaveCalculator />
-          <LaunchBlueprints onRequestLineup={handleRequestLineup} />
+          <LaunchBlueprints
+            onRequestLineup={handleRequestLineup}
+            onSelectEnterprise={() => handleSelectPackage(ENTERPRISE_OPTION)}
+          />
           <StudioWorkflow />
-          <Pricing onSelectPackage={handleSelectPackage} />
           <ForCreators />
           <WhoRunsWave60 />
           <BookingHub

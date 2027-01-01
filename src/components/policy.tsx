@@ -22,7 +22,7 @@ export function Policy() {
           </div>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#949BA6]">
             <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
-            Updated Dec 2026
+            Updated Jan 2027
           </span>
         </Reveal>
 
@@ -47,6 +47,11 @@ export function Policy() {
             </div>
           ))}
         </div>
+
+        <p className="mt-6 text-center font-mono text-[11.5px] text-[#71717A]">
+          Founder-led execution — every cast, brief, and 2–4h rollout is
+          personally managed by Wave60’s founding team.
+        </p>
       </div>
     </section>
   );

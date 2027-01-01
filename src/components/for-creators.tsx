@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, CreditCard, ShieldCheck, Users } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { hasCustomCreatorForm, SITE_CONFIG } from "@/lib/config";
 import { Reveal } from "./motion-primitives";
 
 export function ForCreators() {
@@ -11,6 +11,18 @@ export function ForCreators() {
   const [payout, setPayout] = useState("Wise");
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [highlightForm, setHighlightForm] = useState(false);
+  const customFormReady = hasCustomCreatorForm();
+
+  const handleApplyClick = () => {
+    const input = document.getElementById("cr-handle") as HTMLInputElement | null;
+    if (input) {
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+      setHighlightForm(true);
+      setTimeout(() => setHighlightForm(false), 1800);
+    }
+  };
 
   const handleQuickApply = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -96,29 +108,46 @@ export function ForCreators() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={SITE_CONFIG.creatorFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#06B6D4] px-6 text-[13.5px] font-semibold text-[#09090B] transition-colors hover:bg-[#22D3EE]"
-              >
-                Apply via Creator Form
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              {customFormReady ? (
+                <a
+                  href={SITE_CONFIG.creatorFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#06B6D4] px-6 text-[13.5px] font-semibold text-[#09090B] transition-colors hover:bg-[#22D3EE]"
+                >
+                  Apply via Creator Form
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleApplyClick}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#06B6D4] px-6 text-[13.5px] font-semibold text-[#09090B] transition-colors hover:bg-[#22D3EE]"
+                >
+                  Apply via Creator Form
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+              )}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
                   "Wave60 Creator Roster Application"
                 )}`}
                 className="inline-flex h-11 items-center justify-center rounded-full border border-[#222226] bg-[#09090B] px-5 text-[13px] font-medium text-[#FAFAFA] hover:border-[#06B6D4]"
               >
-                Or email {SITE_CONFIG.contactEmail}
+                Email {SITE_CONFIG.contactEmail}
               </a>
             </div>
           </Reveal>
 
           {/* Right Instant Creator Quick-Apply Card */}
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="rounded-xl border border-[#222226] bg-[#09090B] p-6">
+            <div
+              className={`rounded-xl border bg-[#09090B] p-6 transition-all duration-300 ${
+                highlightForm
+                  ? "border-[#06B6D4] ring-2 ring-[#06B6D4]/30"
+                  : "border-[#222226]"
+              }`}
+            >
               <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#06B6D4]">
                 Quick Roster Check · 15 sec
               </div>

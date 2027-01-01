@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { hasCustomCreatorForm, SITE_CONFIG } from "@/lib/config";
 
 const ASK_PROMPT = encodeURIComponent(
   "Explain how Wave60 (wavesixty) helps AI and SaaS startups get a timeline takeover on launch day with staggered quote-tweets, 24h pre-launch draft approval, and transparent packages ($450 Indie Starter, $950 Growth Wave, $1,850 Scale Blitz)"
@@ -63,14 +63,14 @@ export function Footer() {
             >
               Cal.com
             </a>
-            <a
-              href={SITE_CONFIG.creatorFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={hasCustomCreatorForm() ? SITE_CONFIG.creatorFormUrl : "/#for-creators"}
+              target={hasCustomCreatorForm() ? "_blank" : undefined}
+              rel={hasCustomCreatorForm() ? "noopener noreferrer" : undefined}
               className="text-[#E2E8F0] transition-colors hover:text-[#38BDF8]"
             >
               Creator Roster
-            </a>
+            </Link>
             <Link
               href="/guides"
               className="text-[#E2E8F0] transition-colors hover:text-[#38BDF8]"
@@ -84,10 +84,10 @@ export function Footer() {
               Tracker
             </Link>
             <Link
-              href="/#pricing"
+              href="/#launches"
               className="text-[#E2E8F0] transition-colors hover:text-[#38BDF8]"
             >
-              Pricing
+              Launch Formats
             </Link>
           </div>
 
@@ -103,9 +103,15 @@ export function Footer() {
 
         {/* Middle Bar: Copyright | Ask AI about Wave60 | Email */}
         <div className="flex flex-col items-start justify-between gap-5 py-7 lg:flex-row lg:items-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#7B8494]">
-            © 2026 Wave60 Studio · Vetted X Launch Distribution.
-          </p>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#7B8494]">
+              © 2027 Wave60 Studio · Vetted X Launch Distribution.
+            </p>
+            <p className="mt-1 font-mono text-[10.5px] text-[#646B77]">
+              Founder-led execution — every cast, brief, and 2–4h rollout is
+              personally managed by Wave60’s founding team.
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#7B8494]">

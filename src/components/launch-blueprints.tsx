@@ -75,9 +75,13 @@ const BLUEPRINTS: LaunchBlueprint[] = [
 
 interface LaunchBlueprintsProps {
   onRequestLineup: (formatName: string, tierValue: string) => void;
+  onSelectEnterprise: () => void;
 }
 
-export function LaunchBlueprints({ onRequestLineup }: LaunchBlueprintsProps) {
+export function LaunchBlueprints({
+  onRequestLineup,
+  onSelectEnterprise,
+}: LaunchBlueprintsProps) {
   const [filter, setFilter] = useState<BlueprintCategory>("All");
 
   const visible =
@@ -238,6 +242,32 @@ export function LaunchBlueprints({ onRequestLineup }: LaunchBlueprintsProps) {
                 </div>
               </div>
             </div>
+          </div>
+        </Reveal>
+
+        {/* Custom Enterprise Blitz ($3,500+) Banner */}
+        <Reveal delay={0.12} className="mt-6">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#222226] bg-[#111114] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#06B6D4]">
+                Custom Enterprise Blitz · $3,500+
+              </div>
+              <p className="mt-1.5 font-display text-xl font-bold text-[#FAFAFA]">
+                Launching a Seed or Series A product with 25–50+ creators?
+              </p>
+              <p className="mt-1 text-[13.5px] text-[#A1A1AA]">
+                Multi-day wave sequencing, dedicated Slack war room, and
+                category-exclusive cohorts.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onSelectEnterprise}
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#222226] bg-[#09090B] px-5 text-[13px] font-semibold text-[#FAFAFA] transition-colors hover:border-[#06B6D4] hover:text-[#06B6D4]"
+            >
+              Scope Custom Wave
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </Reveal>
 
