@@ -8,9 +8,7 @@ import {
   CheckCircle2,
   MessageSquareQuote,
   Send,
-  Sparkles,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
 import { EASE_EDITORIAL, MaskLine } from "./motion-primitives";
 import { AntigravityField } from "./antigravity-field";
 
@@ -106,7 +104,7 @@ export function Hero() {
               window—so your post actually gets seen.
             </motion.p>
 
-            {/* Primary Lead-Magnet CTA + Cal.com Sync */}
+            {/* Primary Cal.com Sync + Audience Research Secondary CTA */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -114,21 +112,18 @@ export function Hero() {
               className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
               <a
-                href="#free-lineup"
+                href="#book-call"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#06B6D4] px-6 text-[13.5px] font-semibold text-[#09090B] shadow-[0_0_28px_rgba(6,182,212,0.24)] transition-colors hover:bg-[#22D3EE]"
               >
-                <Sparkles className="h-4 w-4" />
-                Get Free Creator Lineup
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <Calendar className="h-4 w-4" />
+                Book a 15-Min Sync
               </a>
               <a
-                href={SITE_CONFIG.calComUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#222226] bg-[#111114]/90 px-6 text-[13.5px] font-medium text-[#FAFAFA] transition-colors hover:border-[#06B6D4]/60"
+                href="#free-lineup"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#222226] bg-[#111114]/90 px-6 text-[13.5px] font-medium text-[#FAFAFA] transition-colors hover:border-[#06B6D4]/60"
               >
-                <Calendar className="h-4 w-4 text-[#06B6D4]" />
-                Book a 15-Min Sync
+                See Who Your Buyers Follow
+                <ArrowRight className="h-4 w-4 text-[#06B6D4] transition-transform group-hover:translate-x-0.5" />
               </a>
             </motion.div>
 

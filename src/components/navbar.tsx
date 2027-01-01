@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, ArrowRight, Calendar } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SITE_CONFIG } from "@/lib/config";
 import { EASE_EDITORIAL, ScrollProgressBar } from "./motion-primitives";
 
 const NAV_LINKS = [
@@ -75,30 +74,29 @@ export function Navbar() {
 
         {/* Right Pill CTAs */}
         <div className="hidden items-center gap-2.5 lg:flex">
-          <a
-            href={SITE_CONFIG.calComUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#222226] bg-[#111114] px-4 text-[13.5px] font-medium text-[#FAFAFA] transition-colors hover:border-[#06B6D4]/60"
-          >
-            Book a 15-Min Sync
-          </a>
           <Link
             href="/#free-lineup"
+            className="group inline-flex h-10 items-center gap-1.5 rounded-full border border-[#222226] bg-[#111114] px-4 text-[13px] font-medium text-[#FAFAFA] transition-colors hover:border-[#06B6D4]/60"
+          >
+            See Who Your Buyers Follow
+            <ArrowRight className="h-3.5 w-3.5 text-[#06B6D4] transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            href="/#book-call"
             className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#06B6D4] px-5 text-[13.5px] font-semibold text-[#09090B] shadow-[0_0_24px_rgba(6,182,212,0.25)] transition-colors hover:bg-[#22D3EE]"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            Get Free Lineup
+            <Calendar className="h-3.5 w-3.5" />
+            Book a 15-Min Sync
           </Link>
         </div>
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 lg:hidden">
           <Link
-            href="/#free-lineup"
+            href="/#book-call"
             className="inline-flex h-9 items-center justify-center rounded-full bg-[#06B6D4] px-3.5 text-[12.5px] font-semibold text-[#09090B]"
           >
-            Free Lineup
+            Book Sync
           </Link>
           <button
             type="button"
@@ -138,22 +136,21 @@ export function Navbar() {
               ))}
             </div>
             <div className="mt-3 flex flex-col gap-2 border-t border-[#222226] pt-3">
-              <a
-                href={SITE_CONFIG.calComUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#222226] bg-[#111114] text-sm font-medium text-[#FAFAFA]"
-              >
-                Book a 15-Min Sync
-              </a>
               <Link
                 href="/#free-lineup"
                 onClick={() => setMobileOpen(false)}
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#222226] bg-[#111114] text-sm font-medium text-[#FAFAFA]"
+              >
+                See Who Your Buyers Follow
+                <ArrowRight className="h-3.5 w-3.5 text-[#06B6D4]" />
+              </Link>
+              <Link
+                href="/#book-call"
+                onClick={() => setMobileOpen(false)}
                 className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#06B6D4] text-sm font-semibold text-[#09090B]"
               >
-                <Sparkles className="h-3.5 w-3.5" />
-                Get Free Creator Lineup
+                <Calendar className="h-3.5 w-3.5" />
+                Book a 15-Min Sync
               </Link>
             </div>
           </motion.div>
